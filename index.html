@@ -33,8 +33,12 @@ time{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
 </style>
 </head>
 <body><main>
-<button class="lang-switch" id="language-toggle" type="button" aria-label="Switch language">Deutsch</button>
-<svg role="img" aria-label="星光時刻 Starwatch, 24-hour clock" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 700" fill="#ece9ff" text-anchor="middle" font-family="Georgia,serif">
+<select class="lang-switch" id="language-select" aria-label="語言">
+  <option value="zh-TW" lang="zh-Hant-TW" selected>繁體中文</option>
+  <option value="de-DE" lang="de">Deutsch</option>
+  <option value="en-GB" lang="en-GB">English</option>
+</select>
+<svg id="clock-face" role="img" aria-label="星光時刻，24 小時制時鐘" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 700" fill="#ece9ff" text-anchor="middle" font-family="Georgia,serif">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#090714"/><stop offset=".34" stop-color="#201b3e"/><stop offset=".57" stop-color="#2a2448"/><stop offset=".72" stop-color="#938dc0"/><stop offset=".84" stop-color="#d8d6f1"/><stop offset="1" stop-color="#e0e0f6"/></linearGradient>
 <radialGradient id="void"><stop stop-color="#403971"/><stop offset=".57" stop-color="#15132c"/><stop offset="1" stop-color="#070614"/></radialGradient>
@@ -118,7 +122,7 @@ time{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
 <path d="M0-111L4.2-96 1.35-57H-1.35L-4.2-96Z" fill="url(#silver)" stroke="#fff" stroke-width=".9"/>
 <path d="M0-103L1.7-96 0-90-1.7-96Z" fill="#766ca9"/>
 </g>
-<g id="heart-jewel" aria-label="Facettiertes Kristallherz">
+<g id="heart-jewel" aria-hidden="true">
 <use xlink:href="#jewel" fill="#bcafff" filter="url(#blur)" stroke="#c6bdff" stroke-width="5"/>
 <use xlink:href="#jewel" fill="url(#cut)" stroke="url(#silver)" stroke-width="3.2"/>
 <g stroke="#f4f4ff" stroke-width=".7" stroke-opacity=".76" stroke-linejoin="round">
@@ -144,6 +148,11 @@ time{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
 <time id="machine-time" role="timer" aria-live="off"></time></main>
 <script>
 const $ = id => document.getElementById(id);
+const languages={
+  'zh-TW':{lang:'zh-Hant-TW',label:'語言',subtitle:'星光時刻',description:'星光時刻，24 小時制時鐘',spacing:'6'},
+  'de-DE':{lang:'de',label:'Sprache',subtitle:'Sternenuhr',description:'Starwatch, 24-Stunden-Uhr',spacing:'3'},
+  'en-GB':{lang:'en-GB',label:'Language',subtitle:'24-hour clock',description:'Starwatch, 24-hour clock',spacing:'3'}
+};
 let language='zh-TW';
 function tick(now=new Date()){
   const h=now.getHours(),m=now.getMinutes(),sec=now.getSeconds();
@@ -163,16 +172,18 @@ function tick(now=new Date()){
   $('inside').setAttribute('stroke-opacity',activeOuter?'0':'.24');
 }
 function setLanguage(next){
+  if (!Object.hasOwn(languages,next)) return;
   language=next;
-  document.documentElement.lang=next==='zh-TW'?'zh-Hant-TW':'de';
-  $('language-toggle').textContent=next==='zh-TW'?'Deutsch':'繁體中文';
-  $('language-toggle').setAttribute('aria-label',next==='zh-TW'?'切換為德文':'Switch to Traditional Chinese');
-  $('language-toggle').setAttribute('aria-pressed',String(next==='de'));
-  $('clock-heading').textContent='Starwatch';
-  $('clock-subtitle').textContent=next==='zh-TW'?'星光時刻':'Starwatch';
+  const copy=languages[next];
+  document.documentElement.lang=copy.lang;
+  $('language-select').value=next;
+  $('language-select').setAttribute('aria-label',copy.label);
+  $('clock-face').setAttribute('aria-label',copy.description);
+  $('clock-subtitle').textContent=copy.subtitle;
+  $('clock-subtitle').setAttribute('letter-spacing',copy.spacing);
   tick();
 }
-$('language-toggle').addEventListener('click',()=>setLanguage(language==='zh-TW'?'de':'zh-TW'));
+$('language-select').addEventListener('change',event=>setLanguage(event.currentTarget.value));
 setLanguage('zh-TW');
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',tick);
