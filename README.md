@@ -9,9 +9,3 @@
 3. 儲存後使用 GitHub Pages 提供的網址。
 
 頁面只使用相對／內嵌資源，可在儲存庫子路徑運作。
-
-## Starwatch (English)
-
-Starwatch is a standalone 24-hour clock that works offline. It uses HTML, inline SVG, CSS, and a little JavaScript, with no external libraries, fonts, servers, or APIs. The interface defaults to Traditional Chinese (Taiwan) and can be switched to German.
-
-To host it on GitHub Pages, place the files in your repository, then go to **Settings → Pages**, select the publishing branch and folder, and save. All assets are embedded, so the page also works under a repository subpath.
